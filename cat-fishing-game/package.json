@@ -1,0 +1,17 @@
+{
+  "name": "cat-fishing-game",
+  "version": "1.0.0",
+  "description": "Cat Fishing Game - Kucing Memancing Udang",
+  "main": "public/index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build step required'",
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "vercel": "^32.0.0"
+  }
+}

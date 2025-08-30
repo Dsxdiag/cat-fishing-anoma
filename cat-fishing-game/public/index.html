@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Fishing Game - Kucing Memancing Udang</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐱 Cat Fishing Game 🦐</h1>
+            <p>Kucing Memancing Udang</p>
+            <div class="credits">Dibuat oleh @dikhads</div>
+        </header>
+
+        <!-- Menu Utama -->
+        <div id="mainMenu" class="screen active">
+            <div class="menu-buttons">
+                <button onclick="showNameInput()">🎮 Mulai Bermain</button>
+                <button onclick="showLeaderboard()">🏆 Leaderboard</button>
+                <button onclick="showInstructions()">📖 Cara Bermain</button>
+            </div>
+        </div>
+
+        <!-- Input Nama -->
+        <div id="nameInput" class="screen">
+            <div class="input-container">
+                <h2>Masukkan Nama Anda</h2>
+                <input type="text" id="playerName" placeholder="Nama pemain..." maxlength="15">
+                <div class="difficulty-selector">
+                    <h3>Pilih Tingkat Kesulitan:</h3>
+                    <button onclick="startGame('easy')" class="difficulty-btn easy">
+                        🟢 Mudah<br><small>Udang bergerak lambat</small>
+                    </button>
+                    <button onclick="startGame('medium')" class="difficulty-btn medium">
+                        🟡 Sedang<br><small>Udang bergerak normal</small>
+                    </button>
+                    <button onclick="startGame('hard')" class="difficulty-btn hard">
+                        🔴 Sulit<br><small>Udang bergerak cepat</small>
+                    </button>
+                </div>
+                <button onclick="showMainMenu()" class="back-btn">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-ui">
+                <div class="game-info">
+                    <div>Pemain: <span id="currentPlayer"></span></div>
+                    <div>Skor: <span id="score">0</span></div>
+                    <div>Waktu: <span id="timer">60</span>s</div>
+                    <div>Level: <span id="difficulty"></span></div>
+                </div>
+                <button onclick="pauseGame()" id="pauseBtn">⏸️ Pause</button>
+            </div>
+            
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            
+            <div class="game-controls">
+                <p>🎣 Klik untuk melempar kail, klik lagi untuk menarik!</p>
+                <p>🎯 Tangkap udang sebanyak mungkin dalam 60 detik!</p>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen">
+            <div class="game-over-container">
+                <h2>🎮 Game Over!</h2>
+                <div class="final-score">
+                    <p>Pemain: <span id="finalPlayer"></span></p>
+                    <p>Skor Akhir: <span id="finalScore"></span></p>
+                    <p>Level: <span id="finalDifficulty"></span></p>
+                </div>
+                <div class="game-over-buttons">
+                    <button onclick="showNameInput()">🔄 Main Lagi</button>
+                    <button onclick="showLeaderboard()">🏆 Lihat Leaderboard</button>
+                    <button onclick="showMainMenu()">🏠 Menu Utama</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboardScreen" class="screen">
+            <div class="leaderboard-container">
+                <h2>🏆 Leaderboard</h2>
+                <div class="leaderboard-tabs">
+                    <button onclick="showLeaderboardTab('easy')" class="tab-btn active" id="easyTab">Mudah</button>
+                    <button onclick="showLeaderboardTab('medium')" class="tab-btn" id="mediumTab">Sedang</button>
+                    <button onclick="showLeaderboardTab('hard')" class="tab-btn" id="hardTab">Sulit</button>
+                </div>
+                <div id="leaderboardContent">
+                    <div class="loading">Memuat leaderboard...</div>
+                </div>
+                <button onclick="showMainMenu()" class="back-btn">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- Instructions Screen -->
+        <div id="instructionsScreen" class="screen">
+            <div class="instructions-container">
+                <h2>📖 Cara Bermain</h2>
+                <div class="instructions">
+                    <h3>🎯 Tujuan:</h3>
+                    <p>Bantu kucing menangkap udang sebanyak mungkin dalam waktu 60 detik!</p>
+                    
+                    <h3>🎮 Kontrol:</h3>
+                    <ul>
+                        <li>Klik di area air untuk melempar kail</li>
+                        <li>Klik lagi untuk menarik kail</li>
+                        <li>Tangkap udang yang berenang di air</li>
+                    </ul>
+                    
+                    <h3>🏆 Poin:</h3>
+                    <ul>
+                        <li>Udang kecil: 10 poin</li>
+                        <li>Udang sedang: 20 poin</li>
+                        <li>Udang besar: 30 poin</li>
+                    </ul>
+                    
+                    <h3>⚡ Tingkat Kesulitan:</h3>
+                    <ul>
+                        <li><strong>Mudah:</strong> Udang bergerak lambat</li>
+                        <li><strong>Sedang:</strong> Udang bergerak normal</li>
+                        <li><strong>Sulit:</strong> Udang bergerak cepat</li>
+                    </ul>
+                </div>
+                <button onclick="showMainMenu()" class="back-btn">← Kembali</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script src="/static/game.js"></script>
+</body>
+</html>

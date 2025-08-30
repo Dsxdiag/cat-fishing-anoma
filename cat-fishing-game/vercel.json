@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "api/leaderboard.js": {
+      "runtime": "@vercel/node"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/public/index.html"
+    },
+    {
+      "source": "/static/(.*)",
+      "destination": "/src/$1"
+    }
+  ]
+}
